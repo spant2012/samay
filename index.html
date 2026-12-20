@@ -148,7 +148,7 @@ select option{background:#12131c;color:#fff}
 .colon{opacity:.55;margin:0 .02em}
 .dateline{font-family:var(--disp);font-weight:600;font-size:clamp(16px,2.4vw,22px);color:var(--muted);text-align:center;letter-spacing:-.01em}
 .tzline{font-size:13px;color:var(--faint);font-weight:600;text-align:center}
-.analog{width:min(78vw,46vh,420px);height:min(78vw,46vh,420px)}
+.analog{width:300px;height:300px}
 .analog .face{fill:var(--card);stroke:var(--line2);stroke-width:1}
 .analog .tk{stroke:var(--faint);stroke-width:1.2}
 .analog .tk.h{stroke:var(--text);stroke-width:2.6}
@@ -167,7 +167,7 @@ select option{background:#12131c;color:#fff}
 .segs button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
 
 /* stopwatch */
-.swtime{font-weight:700;font-size:min(18vw,22vh,170px);line-height:1;letter-spacing:-.05em}
+.swtime{font-weight:700;font-size:100px;white-space:nowrap;line-height:1;letter-spacing:-.05em}
 .swtime .cs{font-size:.45em;color:var(--a3);font-weight:600;letter-spacing:-.02em}
 .lapnow{font-size:15px;color:var(--muted);min-height:22px;font-weight:600}
 .laps{width:min(100%,560px)}
@@ -187,16 +187,16 @@ select option{background:#12131c;color:#fff}
 .lapbar i{display:block;height:100%;border-radius:3px;background:var(--a2);opacity:.7}
 
 /* timer */
-.ringwrap{position:relative;width:min(80vw,44vh,400px);height:min(80vw,44vh,400px)}
+.ringwrap{position:relative;width:var(--rs,300px);height:var(--rs,300px);flex:none}
 .ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ringwrap .trk{stroke:var(--line);fill:none}
 .ringwrap::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 50% 30%,var(--card2),transparent 70%);box-shadow:inset 0 1px 0 var(--hi)}
 .ringwrap .arc{fill:none;stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset .25s linear;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a1) 45%,transparent))}
 .ringwrap.low .arc{stroke:url(#rgLow)}
 .ringwrap .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
-.ringwrap .rt{font-weight:700;font-size:min(16vw,9vh,84px);line-height:1;letter-spacing:-.05em}
+.ringwrap .rt{font-weight:700;font-size:calc(var(--rs,300px)*var(--rk,.25));white-space:nowrap;line-height:1;letter-spacing:-.05em}
 .ringwrap.final .rt{animation:pulse 1s infinite;color:var(--bad)}
-.ringwrap .sub{font-size:14px;font-weight:600;color:var(--muted);max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ringwrap .sub{font-size:max(13px,calc(var(--rs,300px)*.048));font-weight:600;color:var(--muted);max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .entry{font-weight:700;font-size:min(14vw,9vh,88px);display:flex;align-items:baseline;gap:.1em;color:color-mix(in srgb,var(--text) 24%,transparent);line-height:1;letter-spacing:-.04em}
 .entry i{font-style:normal;font-size:.3em;font-weight:800;margin-left:.04em;margin-right:.18em;color:var(--faint)}
 .entry .on{color:var(--text)}
@@ -327,15 +327,47 @@ body.zen .zenx{display:grid}
 body.zen .rail,body.zen .topbar,body.zen .tabbar,body.zen .nozen{display:none!important}
 body.zen #app{grid-template-columns:1fr!important;grid-template-rows:1fr!important}
 body.zen main{grid-column:1!important;grid-row:1!important}
-.both .bigtime{font-size:min(16vw,15vh,150px)}.both .analog{width:min(70vw,34vh,340px);height:min(70vw,34vh,340px)}
-body.zen .both .bigtime{font-size:min(18vw,20vh)}body.zen .both .analog{width:min(80vw,50vh);height:min(80vw,50vh)}
-body.zen .bigtime{font-size:min(27vw,48vh)}
-body.zen .analog{width:min(88vw,82vh);height:min(88vw,82vh)}
-body.zen .swtime{font-size:min(21vw,34vh)}
-body.zen .ringwrap{width:min(90vw,72vh);height:min(90vw,72vh)}
-body.zen .ringwrap .rt{font-size:min(19vw,15vh)}
 body.zen .dateline{font-size:min(4vw,4vh)}
 
+
+/* full-screen layout: the big display fills whatever space the screen gives it */
+.view:has(.fill){padding-bottom:16px}
+.fill{height:100%;min-height:0;display:flex;flex-direction:column;gap:14px}
+.fill.hide{display:none}
+.stage{flex:1 1 0;min-height:170px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.side{flex:none;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.fill.land{flex-direction:row;align-items:stretch;gap:28px}
+.fill.land .side{width:min(400px,36%);justify-content:center;overflow-y:auto}
+#swFill:not(.land) .laps{max-height:30vh;overflow-y:auto}
+#swFill.land .laps{flex:0 1 auto;overflow-y:auto;min-height:0}
+#swFill.land .side{justify-content:flex-start;padding-top:6vh}
+.disp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}
+.bigtime .col{opacity:.5;margin:0 .02em}
+.bigtime .tail{display:inline-flex;align-items:baseline}
+.stage.tall .bigtime{flex-direction:column;align-items:center;line-height:.92}
+.stage.tall .bigtime .col{display:none}
+.stage.tall .bigtime .tail{font-size:1em;margin-top:.08em}
+.stage.tall .bigtime .tail .sec{min-width:0}
+.ftail{display:flex;align-items:flex-end;gap:.12em;align-self:stretch}
+.ftail .fap{align-self:flex-start}
+.stage.tall .flip{flex-direction:column;gap:.1em}
+.stage.tall .ftail{align-self:center;align-items:center}
+.stage.tall .fcard.s{align-self:center;margin:0}
+#clockInfo{display:flex;flex-direction:column;align-items:center;gap:6px}
+#clockInfo .bsline{margin-top:0}
+@media (max-width:639px){.progs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding-bottom:4px}.progs .prog{flex:0 0 150px;scroll-snap-align:start}}
+body.zen .view{padding:16px}
+body.zen .fill{min-height:0}
+.fill.land .progs{display:grid;grid-template-columns:1fr 1fr;width:100%;overflow:visible}
+.fill.land .progs .prog{flex:none}
+@media (max-height:520px) and (orientation:landscape){
+  .topbar{min-height:46px;padding-top:calc(4px + var(--safe-t));padding-bottom:2px}.topbar h1{font-size:19px}.ib{width:40px;height:40px}
+  .tab{min-height:44px}.tab span{display:none}
+  .view{padding-top:2px}.circle{width:70px;height:70px}.circle.big{width:78px;height:78px}
+  .fill.land .side{gap:10px}
+}
+.ringwrap .label{font-size:max(11px,calc(var(--rs,300px)*.042))}
+#clockDigital,#clockFlip,#swTime{width:max-content;max-width:none;flex:none}
 /* accents */
 body[data-accent=gold]{--a1:#f2c46d;--p1:#ffe3a6;--p3:#d9a441;--onp:#231600;--g1:#ffe3a6;--g2:#f2c46d;--g3:#e88a5c}
 body[data-accent=rose]{--a1:#ff8fab;--p1:#ffc4d2;--p3:#e5607f;--onp:#2a0610;--g1:#ffc4d2;--g2:#ff8fab;--g3:#b58cff}
@@ -357,7 +389,7 @@ body[data-theme=light][data-accent=blue]{--a1:#2f6fe0;--p1:#5b92f0;--p3:#1d50b5;
 /* flip clock */
 .flip{display:flex;align-items:center;gap:min(2.2vw,20px);font-family:var(--disp);font-weight:700;font-size:min(19vw,24vh,190px);line-height:1}
 .fcard{position:relative;width:1.46em;height:1.36em;perspective:5em;border-radius:.13em;box-shadow:0 .3em .6em -.2em rgba(0,0,0,.55),0 0 0 1px var(--line)}
-.fcard.s{font-size:.5em;align-self:flex-end;margin-bottom:.1em}
+.fcard.s{font-size:.5em}
 .fcard .half{position:absolute;left:0;right:0;height:50%;overflow:hidden;color:var(--text)}
 .fcard .top{top:0;border-radius:.13em .13em 0 0;background:linear-gradient(180deg,var(--card-a),color-mix(in srgb,var(--card-a) 55%,var(--card-b)))}
 .fcard .bot{bottom:0;border-radius:0 0 .13em .13em;background:linear-gradient(180deg,var(--card-b),color-mix(in srgb,var(--card-b) 70%,var(--card-a)))}
@@ -372,7 +404,6 @@ body[data-theme=light][data-accent=blue]{--a1:#2f6fe0;--p1:#5b92f0;--p3:#1d50b5;
 @keyframes unfold{to{transform:rotateX(0)}}
 @keyframes shade{to{opacity:1}}
 .fap{font-size:.17em;font-weight:800;letter-spacing:.08em;color:var(--faint);align-self:flex-start;margin-top:.3em}
-body.zen .flip{font-size:min(22vw,40vh)}
 .bsline{font-family:var(--disp);font-weight:700;font-size:clamp(15px,2vw,19px);color:var(--a1);text-align:center;margin-top:-8px;letter-spacing:-.01em}
 body.zen .bsline{font-size:min(3.4vw,3.4vh)}
 /* faces */
@@ -429,17 +460,22 @@ body[data-face=neon] .bigtime .sec,body[data-face=neon] .swtime .cs{color:var(--
 
   <main>
     <!-- CLOCK -->
-    <section class="view" id="v-clock"><div class="center">
-      <div id="clockDigital" class="bigtime num" aria-live="off"><span class="hm"></span><span class="sec"></span><span class="ap"></span></div>
-      <div id="clockFlip" class="flip hide" aria-hidden="true"></div>
-      <svg id="clockAnalog" class="analog hide" viewBox="0 0 300 300" aria-label="Analog clock"></svg>
-      <div class="dateline" id="dateline"></div>
-      <div class="bsline" id="bsline"></div>
-      <div class="tzline nozen" id="tzline"></div>
-      <div class="segs nozen" id="clockStyle" role="group" aria-label="Clock style">
-        <button data-v="digital">Digital</button><button data-v="flip">Flip</button><button data-v="analog">Analog</button><button data-v="both">Both</button>
+    <section class="view" id="v-clock"><div class="fill" id="clockFill">
+      <div class="stage" id="clockStage">
+        <div class="disp" id="clockDisp">
+          <div id="clockDigital" class="bigtime num" aria-live="off"><span class="hh"></span><span class="col">:</span><span class="mm"></span><span class="tail"><span class="sec"></span><span class="ap"></span></span></div>
+          <div id="clockFlip" class="flip hide" aria-hidden="true"></div>
+          <svg id="clockAnalog" class="analog hide" viewBox="0 0 300 300" aria-label="Analog clock"></svg>
+        </div>
+        <div id="clockInfo"><div class="dateline" id="dateline"></div><div class="bsline" id="bsline"></div></div>
       </div>
-      <div class="progs nozen" id="progs"></div>
+      <div class="side nozen">
+        <div class="tzline" id="tzline"></div>
+        <div class="segs" id="clockStyle" role="group" aria-label="Clock style">
+          <button data-v="digital">Digital</button><button data-v="flip">Flip</button><button data-v="analog">Analog</button><button data-v="both">Both</button>
+        </div>
+        <div class="progs" id="progs"></div>
+      </div>
     </div></section>
 
     <!-- WORLD -->
@@ -449,15 +485,19 @@ body[data-face=neon] .bigtime .sec,body[data-face=neon] .swtime .cs{color:var(--
     </div></section>
 
     <!-- STOPWATCH -->
-    <section class="view" id="v-stopwatch"><div class="center">
-      <div class="swtime num" id="swTime"><span class="m"></span><span class="cs"></span></div>
-      <div class="lapnow num" id="lapNow"></div>
-      <div class="controls">
-        <button class="btn circle" id="swLeft">Lap</button>
-        <button class="btn circle big pri" id="swMain">Start</button>
+    <section class="view" id="v-stopwatch"><div class="fill" id="swFill">
+      <div class="stage" id="swStage">
+        <div class="swtime num" id="swTime"><span class="m"></span><span class="cs"></span></div>
+        <div class="lapnow num" id="lapNow"></div>
       </div>
-      <div class="laps nozen" id="laps"></div>
-      <div class="note nozen faint kbd" style="text-align:center">Keys: Space start or stop · L lap · R reset · F full screen</div>
+      <div class="side">
+        <div class="controls">
+          <button class="btn circle" id="swLeft">Lap</button>
+          <button class="btn circle big pri" id="swMain">Start</button>
+        </div>
+        <div class="laps nozen" id="laps"></div>
+        <div class="note nozen faint kbd" style="text-align:center">Keys: Space start or stop · L lap · R reset · F full screen</div>
+      </div>
     </div></section>
 
     <!-- TIMER -->
@@ -473,28 +513,28 @@ body[data-face=neon] .bigtime .sec,body[data-face=neon] .swtime .cs{color:var(--
           <button class="btn pri" id="tmStart" style="min-width:200px">Start</button>
         </div>
       </div>
-      <div class="center hide" id="tmRun">
-        <div class="ringwrap" id="tmRing">
+      <div class="fill hide" id="tmRun">
+        <div class="stage" id="tmStage"><div class="ringwrap" id="tmRing">
           <svg viewBox="0 0 220 220"><circle class="trk" cx="110" cy="110" r="100" stroke-width="10"/><circle class="arc" id="tmArc" cx="110" cy="110" r="100" stroke-width="10"/></svg>
           <div class="inner"><div class="label" id="tmLbl">Timer</div><div class="rt num" id="tmRemain"></div><div class="sub num" id="tmEnds"></div></div>
-        </div>
-        <div class="controls">
+        </div></div>
+        <div class="side"><div class="controls">
           <button class="btn circle" id="tmReset">Cancel</button>
           <button class="btn circle big pri" id="tmPause">Pause</button>
           <button class="btn circle" id="tmPlus">+1:00</button>
-        </div>
+        </div></div>
       </div>
     </section>
 
     <!-- FOCUS -->
-    <section class="view" id="v-focus"><div class="center">
-      <div class="segs nozen" id="fcPhase">
-        <button data-p="focus">Focus</button><button data-p="short">Short break</button><button data-p="long">Long break</button>
-      </div>
+    <section class="view" id="v-focus"><div class="fill" id="fcFill">
+      <div class="stage" id="fcStage">
       <div class="ringwrap" id="fcRing">
         <svg viewBox="0 0 220 220"><circle class="trk" cx="110" cy="110" r="100" stroke-width="10"/><circle class="arc" id="fcArc" cx="110" cy="110" r="100" stroke-width="10"/></svg>
         <div class="inner"><div class="label" id="fcLbl">Focus</div><div class="rt num" id="fcRemain"></div><div class="dots" id="fcDots"></div></div>
-      </div>
+      </div></div>
+      <div class="side">
+      <div class="segs nozen" id="fcPhase"><button data-p="focus">Focus</button><button data-p="short">Short break</button><button data-p="long">Long break</button></div>
       <div class="controls">
         <button class="btn circle" id="fcReset">Reset</button>
         <button class="btn circle big pri" id="fcMain">Start</button>
@@ -502,6 +542,7 @@ body[data-face=neon] .bigtime .sec,body[data-face=neon] .swtime .cs{color:var(--
       </div>
       <div class="ambrow nozen" id="ambRow"></div>
       <div class="muted nozen" id="fcToday" style="text-align:center;font-weight:600"></div>
+      </div>
     </div></section>
 
     <!-- ALARMS -->
@@ -647,7 +688,7 @@ function buildNav(){
 buildNav();
 function go(v){
   if(!VIEWS.some(x=>x[0]===v))v='clock';
-  S.view=v;save();sheet(false);
+  S.view=v;save();sheet(false);lastClockSec=-1;
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+v));
   document.querySelectorAll('[data-v]').forEach(el=>{if(el.closest('#railnav,#tabbar,#sheetgrid'))el.classList.toggle('on',el.dataset.v===v||(el.dataset.v==='more'&&['world','alarms','countdown','settings'].includes(v)))});
   $('#vtitle').textContent=VIEWS.find(x=>x[0]===v)[1];
@@ -708,7 +749,7 @@ const bsText=d=>{const b=toBS(d);return b?`${b.d} ${BS_M[b.m]} ${b.y}`:''};
 function flipBuild(){
   const el=$('#clockFlip'),k=(P().secs?1:0)+'|'+(P().h24?1:0)+'|'+P().anim;if(el._k===k)return;el._k=k;
   const card=c=>`<div class="fcard${c}"><div class="half top"><span></span></div><div class="half bot"><span></span></div></div>`;
-  el.innerHTML=card('')+card('')+(P().secs?card(' s'):'')+(P().h24?'':'<div class="fap"></div>');
+  el.innerHTML=card('')+card('')+'<div class="ftail">'+(P().secs?card(' s'):'')+(P().h24?'':'<div class="fap"></div>')+'</div>';
 }
 function flipSet(card,val){
   if(card._v===val)return;const old=card._v;card._v=val;
@@ -733,7 +774,7 @@ const DF=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'lo
 let lastClockSec=-1,lastProgMin=-1;
 function renderClock(now){
   const d=new Date(now),st=P().clockStyle;
-  $('#clockDigital').classList.toggle('hide',st==='analog'||st==='flip');$('#clockFlip').classList.toggle('hide',st!=='flip');$('#v-clock .center').classList.toggle('both',st==='both');$('#clockAnalog').classList.toggle('hide',st==='digital'||st==='flip');
+  $('#clockDigital').classList.toggle('hide',st==='analog'||st==='flip');$('#clockFlip').classList.toggle('hide',st!=='flip');$('#clockStage').classList.toggle('both',st==='both');$('#clockAnalog').classList.toggle('hide',st==='digital'||st==='flip');
   const ms=d.getMilliseconds(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours();
   if(st==='analog'||st==='both'){
     const sa=(s+ms/1000)*6,ma=(m+s/60)*6,ha=((h%12)+m/60)*30;
@@ -742,7 +783,7 @@ function renderClock(now){
   const sec=Math.floor(now/1000);if(sec===lastClockSec)return;lastClockSec=sec;
   const hh=P().h24?pad(h):String((h%12)||12);
   if(st==='flip'){flipBuild();const c=$('#clockFlip').querySelectorAll('.fcard');flipSet(c[0],hh);flipSet(c[1],pad(m));if(P().secs)flipSet(c[2],pad(s));const ap=$('#clockFlip .fap');if(ap)ap.textContent=h<12?'AM':'PM'}
-  else{const cd=$('#clockDigital');roll(cd.querySelector('.hm'),hh+':'+pad(m));const se=cd.querySelector('.sec');se.classList.toggle('hide',!P().secs);if(P().secs)roll(se,pad(s));const ap=cd.querySelector('.ap');ap.classList.toggle('hide',P().h24);ap.textContent=h<12?'AM':'PM'}
+  else{const cd=$('#clockDigital');roll(cd.querySelector('.hh'),hh);roll(cd.querySelector('.mm'),pad(m));const se=cd.querySelector('.sec');se.classList.toggle('hide',!P().secs);if(P().secs)roll(se,pad(s));const ap=cd.querySelector('.ap');ap.classList.toggle('hide',P().h24);ap.textContent=h<12?'AM':'PM'}
   $('#dateline').textContent=DF.format(d);
   const bt=P().bs?bsText(d):'';$('#bsline').textContent=bt?bt+' BS':'';$('#bsline').classList.toggle('hide',!bt);
   const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',off=-d.getTimezoneOffset();
@@ -1143,11 +1184,48 @@ document.addEventListener('keydown',e=>{
   else if(v==='focus'){if(k===' '){e.preventDefault();fcToggle()}}
 });
 
+
+/* ---------- fit the big display to the screen ---------- */
+function measure(el){const old=el.style.fontSize;el.style.fontSize='100px';const r=el.getBoundingClientRect();if(r.width<2||r.height<2){el.style.fontSize=old;return null}return[r.width,r.height]}
+function fitText(el,W,H,max){const m=measure(el);if(!m){fitK='';return}const[w,h]=m;const k=Math.min(W/w,H/h);el.style.fontSize=Math.max(20,Math.min(max||9999,Math.floor(100*k)))+'px';return k}
+function setLand(fill,strict){const r=fill.getBoundingClientRect();const land=strict?(r.width>=620&&r.height<520&&r.width>r.height*1.6):(r.width>=620&&r.width>r.height*1.3);fill.classList.toggle('land',land)}
+function fitRing(stage,ring,txt){const W=stage.clientWidth,H=stage.clientHeight;const rs=Math.max(160,Math.floor(Math.min(W,H)*.97));ring.style.setProperty('--rs',rs+'px');ring.style.setProperty('--rk',(txt||'').length>5?.17:.25)}
+function fitView(v){
+  if(v==='clock'){
+    setLand($('#clockFill'),1);const st=$('#clockStage'),info=$('#clockInfo'),style=P().clockStyle;
+    const W=st.clientWidth*.96,H=(st.clientHeight-info.offsetHeight-14)*.96;if(W<20||H<20)return;
+    const dig=$('#clockDigital'),fl=$('#clockFlip'),an=$('#clockAnalog');
+    if((style==='digital'||style==='both')&&!dig.querySelector('.hh').textContent){fitK='';lastClockSec=-1;return}
+    if(style==='flip'&&!fl.querySelector('.fcard')){fitK='';lastClockSec=-1;return}
+    st.classList.remove('tall');
+    if(style==='analog'){const z=Math.floor(Math.min(W,H));an.style.width=an.style.height=z+'px'}
+    else if(style==='both'){fitText(dig,W,H*.3);const z=Math.floor(Math.min(W,H*.64));an.style.width=an.style.height=z+'px'}
+    else{const el=style==='flip'?fl:dig;const m1=measure(el);if(!m1){fitK='';return}const[w1,h1]=m1,k1=Math.min(W/w1,H/h1);st.classList.add('tall');const m2=measure(el)||m1;const[w2,h2]=m2,k2=Math.min(W/w2,H/h2);const tall=k2>k1*1.12;st.classList.toggle('tall',tall);el.style.fontSize=Math.max(20,Math.floor(100*(tall?k2:k1)))+'px'}
+  }else if(v==='stopwatch'){
+    setLand($('#swFill'));const st=$('#swStage'),ln=$('#lapNow');fitText($('#swTime'),st.clientWidth*.96,(st.clientHeight-(ln.offsetHeight?ln.offsetHeight+10:0))*.9);
+  }else if(v==='timer'){
+    if(S.tm.dur>0){setLand($('#tmRun'));fitRing($('#tmStage'),$('#tmRing'),$('#tmRemain')._s)}
+  }else if(v==='focus'){
+    setLand($('#fcFill'));fitRing($('#fcStage'),$('#fcRing'),$('#fcRemain')._s);
+  }
+}
+let fitK='';
+function fitMaybe(){
+  const v=S.view;if(!['clock','stopwatch','timer','focus'].includes(v))return;
+  const view=$('#v-'+v);let k=v+'|'+view.clientWidth+'x'+view.clientHeight+'|'+document.body.classList.contains('zen');
+  if(v==='clock'){const st=P().clockStyle;k+='|'+st+P().secs+P().h24+P().bs+($('#clockDigital .hh')._s||'').length+(st==='flip'?$('#clockFlip')._k:'')+$('#clockInfo').offsetHeight}
+  else if(v==='stopwatch')k+='|'+(($('#swTime .m')._s)||'').length+'|'+(S.sw.laps.length>0)+'|'+(S.sw.laps.length>0?'L':'')+$('#laps').offsetHeight;
+  else if(v==='timer')k+='|'+(S.tm.dur>0)+(($('#tmRemain')._s)||'').length;
+  else k+='|'+(($('#fcRemain')._s)||'').length;
+  if(k===fitK)return;fitK=k;fitView(v);
+}
+
 /* ---------- loop ---------- */
 let navKey='';
 function render(){
   const now=Date.now(),v=S.view;
   if(v==='clock')renderClock(now);else if(v==='stopwatch')renderSW();else if(v==='timer')renderTimer();else if(v==='focus')renderFocus();else if(v==='world')renderWorld();else if(v==='countdown')renderCds();
+  fitMaybe();
   const k=[S.sw.run,S.tm.dur>0,S.fc.run].join();if(k!==navKey){navKey=k;document.querySelectorAll('[data-v]').forEach(el=>{const x=el.dataset.v;el.classList.toggle('running',(x==='stopwatch'&&S.sw.run)||(x==='timer'&&S.tm.dur>0)||(x==='focus'&&S.fc.run))});swLapsDirty=true}
 }
 function frame(){render();requestAnimationFrame(frame)}
