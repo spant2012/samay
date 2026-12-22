@@ -1,6 +1,6 @@
 /* Samay service worker: works offline, cache first. Bump VERSION on each update. */
-const VERSION = 'samay-v4';
-const FILES = ['./', './index.html', './fonts/sora.woff2', './fonts/manrope.woff2', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
+const VERSION = 'samay-v9';
+const FILES = ['./', './index.html', './fonts/sora.woff2', './fonts/manrope.woff2', './fonts/mukta-np.woff2', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
