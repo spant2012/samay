@@ -1,0 +1,2 @@
+-keepclassmembers class com.rabbitsolutions.samay.MainActivity$Bridge { @android.webkit.JavascriptInterface <methods>; }
+-keepattributes JavascriptInterface

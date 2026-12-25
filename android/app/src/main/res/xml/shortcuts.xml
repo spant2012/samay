@@ -1,0 +1,8 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="timer" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_timer">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.rabbitsolutions.samay" android:targetClass="com.rabbitsolutions.samay.MainActivity" android:data="samay://view/timer" /></shortcut>
+  <shortcut android:shortcutId="stopwatch" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_sw">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.rabbitsolutions.samay" android:targetClass="com.rabbitsolutions.samay.MainActivity" android:data="samay://view/stopwatch" /></shortcut>
+  <shortcut android:shortcutId="focus" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_focus">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.rabbitsolutions.samay" android:targetClass="com.rabbitsolutions.samay.MainActivity" android:data="samay://view/focus" /></shortcut>
+</shortcuts>
