@@ -19,7 +19,7 @@ jobs:
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: 1.0.${{ github.run_number }}
+          VERSION_NAME: '1.1'
         run: gradle assembleRelease --no-daemon --stacktrace
       - name: Publish unsigned build for signing
         env: { GH_TOKEN: '${{ github.token }}' }

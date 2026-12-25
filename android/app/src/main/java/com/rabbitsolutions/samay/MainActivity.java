@@ -140,6 +140,14 @@ public class MainActivity extends Activity {
                 w.setAppearanceLightStatusBars(!d); w.setAppearanceLightNavigationBars(!d);
             });
         }
+        @JavascriptInterface public void setBars(String hex, boolean d) {
+            runOnUiThread(() -> {
+                int c; try { c = Color.parseColor(hex); } catch (Exception e) { c = d ? Color.BLACK : Color.WHITE; }
+                dark = d; getWindow().setStatusBarColor(c); getWindow().setNavigationBarColor(c); web.setBackgroundColor(c);
+                WindowInsetsControllerCompat w = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                w.setAppearanceLightStatusBars(!d); w.setAppearanceLightNavigationBars(!d);
+            });
+        }
         @JavascriptInterface public void tap() { runOnUiThread(() -> web.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)); }
         @JavascriptInterface public boolean hasNepali() {
             if (!ttsReady) return false;
